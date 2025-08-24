@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Prise d'information</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #cce7ff; /* bleu clair style police */
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 800px;
+      background-color: #f8faff; /* fond légèrement plus clair que le body */
+      margin: 40px 0;
+      padding: 40px;
+      border-radius: 16px; /* bordures plus arrondies */
+      box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+      border: 1px solid #a1c4ff; /* bordure douce pour effet officiel */
+    }
+
+    .logo {
+      display: block;
+      margin: 0 auto 20px auto;
+      max-width: 150px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #003366; /* bleu foncé officiel */
+      margin-bottom: 25px;
+      letter-spacing: 1px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: 600;
+      color: #003366;
+      font-size: 14px;
+    }
+
+    input[type=text], textarea {
+      width: 100%;
+      padding: 12px;
+      margin-top: 5px;
+      border: 1px solid #a1c4ff;
+      border-radius: 12px; /* champs très arrondis */
+      font-size: 14px;
+      background-color: #e6f0ff; /* léger bleu */
+      color: #003366;
+      transition: border 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input[type=text]:focus, textarea:focus {
+      outline: none;
+      border-color: #0056b3;
+      box-shadow: 0 0 5px rgba(0,86,179,0.4);
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    button {
+      padding: 14px 24px;
+      margin-top: 20px;
+      border: none;
+      border-radius: 16px; /* boutons très arrondis */
+      background-color: #007bff;
+      color: #fff;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+      transform: translateY(-2px);
+    }
+
+    .resultat {
+      margin-top: 30px;
+      border: 1px solid #a1c4ff;
+      padding: 20px;
+      border-radius: 12px;
+      background-color: #e6f0ff;
+      color: #003366;
+      white-space: pre-wrap;
+      font-family: "Courier New", Courier, monospace;
+    }
+
+    hr {
+      margin: 25px 0;
+      border: none;
+      border-top: 1px solid #a1c4ff;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <img src="BI_LOGO.png" alt="Logo BI" class="logo">
+
+    <h2>Prise d'information</h2>
+
+    <label>Importer bloc brut :</label>
+    <textarea id="bloc" placeholder="Colle ton bloc ici"></textarea>
+    <button onclick="analyserBloc()">Analyser et remplir</button>
+
+    <hr>
+
+    <label>Date / Heure : 
+      <input type="text" id="dateheure" placeholder="ex : 24/08/2025 - 14h35">
+    </label>
+    <label>Plaque : 
+      <input type="text" id="plaque" oninput="this.value = this.value.toUpperCase()">
+    </label>
+    <label>Modéle : 
+      <input type="text" id="modele" oninput="this.value = this.value.toUpperCase()">
+    </label>
+    <label>N° d'identité : 
+      <input type="text" id="identite">
+    </label>
+    <label>NOM, Prénom : 
+      <input type="text" id="nomprenom">
+    </label>
+    <label>N° Tel : 
+      <input type="text" id="tel">
+    </label>
+    <label>Motifs : 
+      <textarea id="motif" placeholder="Écris un motif par ligne"></textarea>
+    </label>
+    
+    <button onclick="genererTexte()">Soumettre</button>
+    <button onclick="copierTexte()">Copier le texte</button>
+
+    <div class="resultat" id="resultat">
+      👉 Le texte généré apparaîtra ici.
+    </div>
+  </div>
+
+<script>
+function analyserBloc() {
+  const texte = document.getElementById("bloc").value.split("\n").map(l => l.trim());
+  for (let i = 0; i < texte.length; i++) {
+    const ligne = texte[i].toLowerCase();
+    const valeur = texte[i + 1] ? texte[i + 1].trim() : "";
+    if (ligne.includes("plaque")) document.getElementById("plaque").value = valeur.toUpperCase();
+    if (ligne.includes("modéle") || ligne.includes("modèle") || ligne.includes("modele")) 
+      document.getElementById("modele").value = valeur.toUpperCase();
+    if (ligne.includes("identité") || ligne.includes("identite")) document.getElementById("identite").value = valeur;
+    if (ligne.includes("nom")) document.getElementById("nomprenom").value = valeur;
+    if (ligne.includes("tel")) document.getElementById("tel").value = valeur;
+  }
+}
+
+function genererTexte() {
+  const dateheure = document.getElementById("dateheure").value;
+  const plaque = document.getElementById("plaque").value.toUpperCase();
+  const modele = document.getElementById("modele").value.toUpperCase();
+  const identite = document.getElementById("identite").value;
+  
+  // Traitement NOM, Prénom
+  let nomprenom = document.getElementById("nomprenom").value.trim();
+  nomprenom = nomprenom.replace(/[_-]/g, " "); // enlève tirets et underscores
+  const parties = nomprenom.split(" ");
+  let nom = "", prenom = "";
+  if(parties.length >= 2){
+      nom = parties[0].toUpperCase();
+      prenom = parties.slice(1).map(p => p.charAt(0).toUpperCase() + p.slice(1).toLowerCase()).join(" ");
+  } else {
+      nom = nomprenom.toUpperCase();
+      prenom = "";
+  }
+
+  const tel = document.getElementById("tel").value;
+  
+  const motifsBrut = document.getElementById("motif").value.split("\n");
+  const motifs = motifsBrut
+    .map(ligne => ligne.trim())
+    .filter(ligne => ligne !== "")
+    .map(ligne => `- ${ligne}`)
+    .join("\n");
+
+  const modeleTexte = `:pushpin: **Prise d'information (${dateheure})**\n
+:pushpin: **__Plaque :__** ${plaque}
+:pushpin: **__Modéle :__** ${modele}
+:pushpin: **__N° d'identité :__** ${identite}
+:pushpin: **__NOM, Prénom :__** ${nom} ${prenom}
+:pushpin: **__N° Tel :__** ${tel}
+:pushpin: **__Motif(s) de la prise d'informations__** 
+${motifs}
+`;
+
+  document.getElementById("resultat").textContent = modeleTexte;
+}
+
+function copierTexte() {
+  const texte = document.getElementById("resultat").textContent;
+  if (texte.trim() === "") {
+    alert("⚠️ Génère d'abord le texte avant de le copier !");
+    return;
+  }
+  navigator.clipboard.writeText(texte).then(() => {
+    alert("✅ Texte copié dans le presse-papiers !");
+  });
+}
+</script>
+
+</body>
+</html>
