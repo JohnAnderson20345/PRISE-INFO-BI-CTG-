@@ -167,14 +167,14 @@ function genererTexte() {
   const modele = document.getElementById("modele").value.toUpperCase();
   const identite = document.getElementById("identite").value;
   
-  // Traitement NOM, Prénom
+  // 🔹 Traitement NOM, Prénom (inversé)
   let nomprenom = document.getElementById("nomprenom").value.trim();
   nomprenom = nomprenom.replace(/[_-]/g, " "); // enlève tirets et underscores
   const parties = nomprenom.split(" ");
   let nom = "", prenom = "";
   if(parties.length >= 2){
-      nom = parties[0].toUpperCase();
-      prenom = parties.slice(1).map(p => p.charAt(0).toUpperCase() + p.slice(1).toLowerCase()).join(" ");
+      prenom = parties[0].charAt(0).toUpperCase() + parties[0].slice(1).toLowerCase();
+      nom = parties.slice(1).join(" ").toUpperCase(); // tout le reste = NOM en majuscules
   } else {
       nom = nomprenom.toUpperCase();
       prenom = "";
@@ -213,6 +213,7 @@ function copierTexte() {
   });
 }
 </script>
+
 
 </body>
 </html>
