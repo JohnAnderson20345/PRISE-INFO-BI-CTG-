@@ -6,33 +6,35 @@
   <style>
     body {
       font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-      background-color: #cce7ff; /* bleu clair style police */
+      background-color: #121212; /* fond gris foncé type Google dark mode */
       margin: 0;
       padding: 0;
       display: flex;
       justify-content: center;
       min-height: 100vh;
+      color: #e0e0e0;
     }
 
     .container {
       width: 800px;
-      background-color: #f8faff; /* fond légèrement plus clair que le body */
+      background-color: #1e1e1e; /* gris légèrement plus clair */
       margin: 40px 0;
       padding: 40px;
-      border-radius: 16px; /* bordures plus arrondies */
-      box-shadow: 0 6px 25px rgba(0,0,0,0.15);
-      border: 1px solid #a1c4ff; /* bordure douce pour effet officiel */
+      border-radius: 16px;
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.5);
+      border: 1px solid #2b2b2b;
     }
 
     .logo {
       display: block;
       margin: 0 auto 20px auto;
       max-width: 150px;
+      filter: brightness(90%); /* rend le logo plus doux sur fond sombre */
     }
 
     h2 {
       text-align: center;
-      color: #003366; /* bleu foncé officiel */
+      color: #90caf9; /* bleu clair élégant */
       margin-bottom: 25px;
       letter-spacing: 1px;
     }
@@ -41,7 +43,7 @@
       display: block;
       margin-top: 15px;
       font-weight: 600;
-      color: #003366;
+      color: #bbdefb; /* bleu pâle */
       font-size: 14px;
     }
 
@@ -49,18 +51,18 @@
       width: 100%;
       padding: 12px;
       margin-top: 5px;
-      border: 1px solid #a1c4ff;
-      border-radius: 12px; /* champs très arrondis */
+      border: 1px solid #424242;
+      border-radius: 12px;
       font-size: 14px;
-      background-color: #e6f0ff; /* léger bleu */
-      color: #003366;
+      background-color: #2a2a2a; /* gris foncé pour champ */
+      color: #e0e0e0;
       transition: border 0.2s ease, box-shadow 0.2s ease;
     }
 
     input[type=text]:focus, textarea:focus {
       outline: none;
-      border-color: #0056b3;
-      box-shadow: 0 0 5px rgba(0,86,179,0.4);
+      border-color: #64b5f6; /* bleu clair au focus */
+      box-shadow: 0 0 5px rgba(100, 181, 246, 0.4);
     }
 
     textarea {
@@ -71,8 +73,8 @@
       padding: 14px 24px;
       margin-top: 20px;
       border: none;
-      border-radius: 16px; /* boutons très arrondis */
-      background-color: #007bff;
+      border-radius: 16px;
+      background-color: #1976d2; /* bleu principal */
       color: #fff;
       font-weight: bold;
       font-size: 14px;
@@ -81,17 +83,17 @@
     }
 
     button:hover {
-      background-color: #0056b3;
+      background-color: #0d47a1;
       transform: translateY(-2px);
     }
 
     .resultat {
       margin-top: 30px;
-      border: 1px solid #a1c4ff;
+      border: 1px solid #424242;
       padding: 20px;
       border-radius: 12px;
-      background-color: #e6f0ff;
-      color: #003366;
+      background-color: #2a2a2a;
+      color: #e0e0e0;
       white-space: pre-wrap;
       font-family: "Courier New", Courier, monospace;
     }
@@ -99,14 +101,14 @@
     hr {
       margin: 25px 0;
       border: none;
-      border-top: 1px solid #a1c4ff;
+      border-top: 1px solid #333;
     }
   </style>
 </head>
 <body>
 
   <div class="container">
-    <img src="BI_LOGO.png" alt="Logo BI" class="logo">
+    <img src="DD_LOGO.png" alt="Logo BI" class="logo">
 
     <h2>Prise d'information</h2>
 
@@ -213,7 +215,6 @@ function copierTexte() {
   });
 }
 </script>
-
 
 </body>
 </html>
